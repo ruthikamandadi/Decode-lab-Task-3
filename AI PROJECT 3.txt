@@ -1,0 +1,28 @@
+# AI Recommendation System using Similarity Logic
+
+items = {
+    "action": ["John Wick", "Avengers", "Mission Impossible"],
+    "comedy": ["3 Idiots", "The Mask", "Jumanji"],
+    "horror": ["Conjuring", "Insidious", "Annabelle"],
+    "sci-fi": ["Interstellar", "The Matrix", "Inception"],
+    "romance": ["Titanic", "The Notebook", "La La Land"]
+}
+
+user_interests = input(
+    "Enter your interests separated by commas: "
+).lower().split(",")
+
+recommendations = []
+
+for interest in user_interests:
+    interest = interest.strip()
+
+    if interest in items:
+        recommendations.extend(items[interest])
+
+if recommendations:
+    print("\nRecommended Items:")
+    for item in set(recommendations):
+        print("-", item)
+else:
+    print("No matching recommendations found.")
